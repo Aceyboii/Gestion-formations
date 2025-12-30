@@ -1,0 +1,105 @@
+<div class="admin-formateurs-container">
+
+  <h1>Gestion des Sessions</h1>
+
+  <a routerLink="/admin" class="back-link">retour vers accueil</a><br><br>
+
+  <div class="form-card" *ngIf="editingSessionId === null">
+    <h2>Ajouter une session</h2>
+
+    <label>Formation</label>
+    <select [(ngModel)]="idformation">
+      <option [ngValue]="0">-- Choisir une formation --</option>
+      <option *ngFor="let f of formations" [ngValue]="f.id">
+        {{ f.title }}
+      </option>
+    </select>
+
+    <label>Formateur</label>
+    <select [(ngModel)]="formateur">
+      <option value="">-- Choisir un formateur --</option>
+      <option *ngFor="let fr of formateurs" [value]="fr.nom + ' ' + fr.prenom">
+        {{ fr.nom }} {{ fr.prenom }}
+      </option>
+    </select>
+
+    <label>Date début</label>
+    <input type="date" [(ngModel)]="datedebut">
+
+    <label>Date fin</label>
+    <input type="date" [(ngModel)]="dateFin">
+
+    <label>Nombre de candidats</label>
+    <input type="number" [(ngModel)]="nbCandidats" max="14">
+
+    <button class="btn-add" (click)="ajouterSession()">
+      Ajouter
+    </button>
+  </div>
+
+  <div class="form-card" *ngIf="editingSessionId !== null">
+    <h2>Modifier une session</h2>
+
+    <label>Formation</label>
+    <select [(ngModel)]="editIdFormation">
+      <option *ngFor="let f of formations" [ngValue]="f.id">
+        {{ f.title }}
+      </option>
+    </select>
+
+    <label>Formateur</label>
+    <select [(ngModel)]="editFormateur">
+      <option *ngFor="let fr of formateurs" [value]="fr.nom + ' ' + fr.prenom">
+        {{ fr.nom }} {{ fr.prenom }}
+      </option>
+    </select>
+
+    <label>Date début</label>
+    <input type="date" [(ngModel)]="editDateDebut">
+
+    <label>Date fin</label>
+    <input type="date" [(ngModel)]="editDateFin">
+
+    <label>Nombre de candidats</label>
+    <input type="number" [(ngModel)]="editNbCandidats" max="14">
+
+    <button class="btn-edit" (click)="saveEditSession(editingSessionId!)">
+      Mettre à jour
+    </button>
+
+    <button class="btn-cancel" (click)="cancelEditSession()">
+      Annuler
+    </button>
+  </div>
+
+  <div class="formations-list">
+
+    <div class="formation-card" *ngFor="let s of sessions">
+
+      <div class="formation-header">
+        <h3>Session #{{ s.id }}</h3>
+      </div>
+
+      <div class="formation-body">
+        <p><span>Formation :</span> {{ getFormationTitle(s.idformation) }}</p>
+        <p><span>Formateur :</span> {{ s.formateur }}</p>
+        <p><span>Date début :</span> {{ s.datedebut }}</p>
+        <p><span>Date fin :</span> {{ s.dateFin }}</p>
+        <p><span>Candidats :</span> {{ s.nbCandidats }} / 15</p>
+      </div>
+
+      <div class="formation-actions">
+        <button class="btn-edit" (click)="startEditSession(s)">
+          Modifier
+        </button>
+
+        <button class="btn-delete" (click)="supprimerSession(s.id)">
+          Supprimer
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

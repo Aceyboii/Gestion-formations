@@ -1,0 +1,247 @@
+/* =========================================================
+   PAGE WRAPPER
+========================================================= */
+.admin-formateurs-container {
+  max-width: 1200px;
+  margin: 40px auto 80px;
+  padding: 20px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* =========================================================
+   BACK LINK
+========================================================= */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #c7d2fe;
+  margin-bottom: 24px;
+}
+
+/* =========================================================
+   FORMATION CARD
+========================================================= */
+.admin-formateurs-container > .formation-card {
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 50px;
+}
+
+/* HEADER */
+.admin-formateurs-container > .formation-card .formation-header {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  padding: 20px 28px;
+}
+
+.admin-formateurs-container > .formation-card .formation-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* BODY */
+.admin-formateurs-container > .formation-card .formation-body {
+  padding: 28px;
+}
+
+/* =========================================================
+   IMAGE — HARD FIX (CANNOT BE BIG)
+========================================================= */
+.formation-img {
+  display: block;
+  margin: 0 auto 20px auto; /* horizontal center */
+  height: 160px;
+  border-radius: 16px;
+  background: #f1f5f9;
+  object-fit: contain;
+}
+
+.formation-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+
+/* =========================================================
+   TEXT
+========================================================= */
+.formation-body p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #334155;
+}
+
+.formation-body span,
+.formation-body strong {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* =========================================================
+   PROGRAMME LINK — NOT RAW
+========================================================= */
+.formation-body a {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #c7d2fe;
+}
+
+.formation-body a:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* =========================================================
+   TAGS
+========================================================= */
+.formation-tags {
+  margin-top: 16px;
+}
+
+.formation-tags .tag {
+  display: inline-block;
+  background: #eef2ff;
+  
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* =========================================================
+   SESSIONS
+========================================================= */
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* LIST */
+.formations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* HIDE SESSION ID */
+.formations-list .formation-header {
+  display: none;
+}
+
+/* =========================================================
+   SESSION ROW — SINGLE LINE
+========================================================= */
+.formations-list .formation-card {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+/* CONTENT */
+.formations-list .formation-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  flex-wrap: nowrap;
+}
+
+/* SESSION INFO = TAGS */
+.formations-list .formation-body p {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* LABELS STRONG */
+.formations-list .formation-body span,
+.formations-list .formation-body strong {
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+/* DATE DÉBUT HIGHLIGHT */
+.formations-list .formation-body p:first-child {
+  background: #e0e7ff;
+  border-color: #c7d2fe;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+.formation-actions {
+  margin-left: auto;
+}
+
+/* MODERN BUTTON */
+.btn-add {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background: #1d4ed8;
+}
+
+/* DISABLED */
+.btn-add:disabled {
+  background: #e5e7eb;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+@media (max-width: 900px) {
+  .formations-list .formation-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .formations-list .formation-body {
+    flex-wrap: wrap;
+  }
+
+  .formation-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

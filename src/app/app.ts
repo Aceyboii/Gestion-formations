@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { Accueil } from "./public/accueil/accueil";
+import { Navbar } from "./navbar/navbar";
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],

@@ -1,0 +1,87 @@
+<div class="admin-formateurs-container">
+
+  <h1>Gestion des formations</h1>
+  <a routerLink="/admin" class="back-link">retour vers accueil</a>
+  <br><br>
+  <div class="form-card">
+
+    <h2>
+      {{ editingFormationId === null
+        ? 'Ajouter une formation'
+        : 'Modifier la formation' }}
+    </h2>
+
+    <label>Titre</label>
+    <input type="text" [(ngModel)]="title">
+
+    <label>Description</label>
+    <textarea [(ngModel)]="description"></textarea>
+
+    <label>Durée (heures)</label>
+    <input type="number" [(ngModel)]="duration">
+
+    <label>Niveau</label>
+    <select [(ngModel)]="level">
+      <option value="débutant">Débutant</option>
+      <option value="intermédiaire">Intermédiaire</option>
+      <option value="avancé">Avancé</option>
+    </select>
+
+    <label>Image (URL)</label>
+    <input type="text" [(ngModel)]="image">
+
+    <label>Programme (PDF URL)</label>
+    <input type="text" [(ngModel)]="programmePdf">
+
+    <label>Tags</label>
+    <input type="text" [(ngModel)]="tags">
+    <div class="form-actions">
+
+      <button
+        *ngIf="editingFormationId === null"
+        class="btn-add"
+        (click)="ajouterFormation()">
+        Ajouter
+      </button>
+
+      <button
+        *ngIf="editingFormationId !== null"
+        class="btn-edit"
+        (click)="saveEditFormation(editingFormationId!)">
+        Mettre à jour
+      </button>
+
+      <button
+        *ngIf="editingFormationId !== null"
+        class="btn-cancel"
+        (click)="cancelEditFormation()">
+        Annuler
+      </button>
+
+    </div>
+  </div>
+
+  <div class="formation-card" *ngFor="let f of formations">
+
+    <img *ngIf="f.image" [src]="f.image" class="formation-img">
+
+    <h3>{{ f.title }}</h3>
+    <p><strong>Durée :</strong> {{ f.duration }} h</p>
+    <p><strong>Niveau :</strong> {{ f.level }}</p>
+
+    <a *ngIf="f.programmePdf" [href]="f.programmePdf" target="_blank">
+      Voir le programme
+    </a>
+
+    <div class="formation-actions">
+      <button class="btn-edit" (click)="startEditFormation(f)">
+        Modifier
+      </button>
+      <button class="btn-delete" (click)="supprimerFormation(f.id)">
+        Supprimer
+      </button>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,24 @@
+<app-navbar></app-navbar>
+
+<div class="admin-container">
+  <h1>Administration</h1>
+  <p>Choisissez une section à gérer</p>
+
+  <div class="admin-cards">
+    <a [routerLink]="['gestion-formations']" class="admin-card">
+      <h3>Formations</h3>
+      <p>Gérer les formations</p>
+    </a>
+
+    <a [routerLink]="['gestions-formateurs']" class="admin-card">
+      <h3>Formateurs</h3>
+      <p>Gérer les formateurs</p>
+    </a>
+
+    <a [routerLink]="['gestion-sessions']" class="admin-card">
+      <h3>Sessions</h3>
+      <p>Gérer les sessions</p>
+    </a>
+  </div>
+</div>
+<router-outlet></router-outlet>

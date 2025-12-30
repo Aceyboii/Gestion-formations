@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.formation-wrapper {
+  max-width: 1100px;
+  margin: 40px auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.formation-header {
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  padding: 28px 36px;
+}
+
+.formation-header h1 {
+  color: #fff;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Body */
+.formation-body {
+  padding: 40px;
+}
+
+/* Image */
+.image-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.image-container img {
+  width: 420px;
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+/* Details */
+.formation-details p {
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.formation-details strong {
+  font-weight: 600;
+}
+
+/* Form */
+.form-card {
+  margin-top: 40px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.form-card h2 {
+  margin-bottom: 24px;
+  font-size: 22px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+/* Back */
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .formation-body {
+    padding: 24px;
+  }
+
+  .formation-header h1 {
+    font-size: 22px;
+  }
+}

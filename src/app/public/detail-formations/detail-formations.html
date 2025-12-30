@@ -1,0 +1,86 @@
+<app-navbar></app-navbar>
+<div class="admin-formateurs-container">
+
+  <a routerLink="/formations" class="back-link">
+    ← Retour aux formations
+  </a>
+
+
+  <div *ngIf="formation" class="formation-card">
+
+    <div class="formation-header">
+      <h2>{{ formation.title }}</h2>
+    </div>
+
+    <div class="formation-body">
+
+      <img
+        *ngIf="formation.image"
+        [src]="formation.image"
+        class="formation-img"
+        alt="image formation"
+      >
+
+      <p><span>Description :</span> {{ formation.description }}</p>
+      <p><span>Durée :</span> {{ formation.duration }} h</p>
+      <p><span>Niveau :</span> {{ formation.level }}</p>
+
+    
+      <p *ngIf="formation.programmePdf">
+        <span>Programme :</span> &nbsp;
+        <a
+          [href]="formation.programmePdf"
+          target="_blank"
+          rel="noopener"
+        >
+          Télécharger le programme (PDF)
+        </a>
+      </p>
+
+      <div class="formation-tags">
+        <span class="tag" *ngFor="let t of formation.tags">
+          {{ t }}
+        </span>
+      </div>
+
+    </div>
+
+
+
+  <h2>Sessions disponibles</h2>
+
+  <div class="formations-list" *ngIf="sessions.length > 0">
+
+    <div class="formation-card" *ngFor="let s of sessions">
+
+      <div class="formation-header">
+        <h3>Session #{{ s.id }}</h3>
+      </div>
+
+      <div class="formation-body">
+        <p><span>Date début :</span> {{ s.datedebut }}</p> <br>
+        <p><span>Date fin :</span> {{ s.dateFin }}</p> <br>
+        <p><strong>Formateur :</strong> {{ s.formateur }}</p> <br>
+        <p><span>Candidats :</span> {{ s.nbCandidats }} / 15</p>
+      </div>
+
+      <div class="formation-actions">
+        <button
+          class="btn-add"
+          [routerLink]="['/inscription', s.id]"
+          [disabled]="isSessionFull(s)"
+        >
+          S’inscrire
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <p *ngIf="sessions.length === 0" class="empty-text">
+    Aucune session disponible pour cette formation.
+  </p>
+
+</div>
+</div>

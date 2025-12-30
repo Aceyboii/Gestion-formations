@@ -1,0 +1,62 @@
+<app-navbar></app-navbar>
+<div class="formations-page">
+
+
+  <div class="formations-header">
+    <h1>Nos formations</h1>
+    <p>Explorez nos formations professionnelles et filtrez par tag.</p>
+  </div>
+
+  
+  <div class="formations-search">
+    <label for="searchTag">Rechercher par tag</label>
+
+    <input
+      id="searchTag"
+      type="text"
+      [(ngModel)]="searchTag"
+      (input)="filterByTag()"
+      placeholder="ex: angular, web, design"
+    />
+  </div>
+
+ 
+  <div class="formations-list">
+
+    <div class="formation-card" *ngFor="let f of filteredFormations">
+
+      
+      <div class="formation-image">
+        <img
+          *ngIf="f.image"
+          [src]="f.image"
+          [alt]="f.title"
+        />
+        <ng-template #noImage>
+          <div class="formation-fallback">IMAGE</div>
+        </ng-template>
+      </div>
+
+      <h3>{{ f.title }}</h3>
+
+      <p class="formation-info">
+        <strong>Durée :</strong> {{ f.duration }} h<br />
+        <strong>Niveau :</strong> {{ f.level }}
+      </p>
+
+      <div class="formation-tags">
+        <span *ngFor="let tag of f.tags">{{ tag }}</span>
+      </div>
+
+      <a
+        class="formation-btn"
+        [routerLink]="['/detail-formations', f.id]"
+      >
+        Voir détails
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

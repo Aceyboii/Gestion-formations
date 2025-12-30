@@ -1,0 +1,331 @@
+/* ===== PAGE ===== */
+.admin-formateurs-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* ===== TITLES ===== */
+h1 {
+  text-align: center;
+  font-size: 32px;
+  color: #1e293b;
+}
+
+h2 {
+  margin: 30px 0 15px;
+  color: #334155;
+}
+
+/* ===== BACK LINK ===== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  margin-bottom: 40px;
+}
+
+.form-card label {
+  font-weight: 600;
+  margin-top: 12px;
+  display: block;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* ===== BUTTONS ===== */
+.btn-add,
+.btn-edit,
+.btn-delete,
+.btn-cancel {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-add {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-edit {
+  background: #f59e0b;
+  color: white;
+}
+
+.btn-delete {
+  background: #dc2626;
+  color: white;
+}
+.btn-cancel {
+  background: #64748b;
+  color: white;
+}
+
+.btn-add:hover { background: #1d4ed8; }
+.btn-edit:hover { background: #d97706; }
+.btn-delete:hover { background: #b91c1c; }
+.btn-cancel:hover { background: #64748b; }
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.admin-table thead {
+  background: #2563eb;
+  color: white;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px;
+  text-align: left;
+}
+.formations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+
+.admin-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s;
+}
+
+.admin-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+/* ===== IMAGE IN TABLE ===== */
+.table-img {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ===== TAGS ===== */
+.tag {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #1e40af;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-right: 4px;
+}
+/* ===== FORMATEUR CARD ===== */
+.formation-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+  width: 320px;               /* KEEP CARD SIZE */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.formation-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== HEADER (NAME) ===== */
+.formation-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* ===== IMAGE / AVATAR ===== */
+.formation-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f1f5f9;
+  margin-bottom: 16px;
+  align-self: center;
+}
+
+/* ===== BODY TEXT ===== */
+.formation-body p {
+  font-size: 14.5px;
+  color: #475569;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.formation-body strong {
+  color: #0f172a;
+}
+
+/* ===== LINK ===== */
+.formation-body a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.formation-body a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.formation-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  justify-content: center;
+}
+
+/* EDIT */
+.btn-edit {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-edit:hover {
+  background: #d97706;
+}
+
+/* DELETE */
+.btn-delete {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-delete:hover {
+  background: #b91c1c;
+}
+/* ===== CLEANER FORMATEUR CARD (NO COLOR CHANGE) ===== */
+
+.formation-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 22px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== HEADER ===== */
+.formation-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+/* ===== AVATAR ===== */
+.formation-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 12px auto 4px;
+  display: block;
+}
+
+/* ===== BODY ===== */
+.formation-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formation-body p {
+  font-size: 14px;
+  color: #475569;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.formation-body strong {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ===== SPECIALTIES ===== */
+.formation-body span {
+  font-size: 14px;
+}
+
+/* ===== CV LINK ===== */
+.formation-body a {
+  font-weight: 500;
+}
+
+/* ===== ACTIONS ===== */
+.formation-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Buttons keep SAME colors */
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+
+

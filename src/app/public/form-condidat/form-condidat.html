@@ -1,0 +1,64 @@
+<app-navbar></app-navbar>
+<div class="formation-wrapper" *ngIf="formation && session">
+
+  
+  <div class="formation-header">
+    <h1>{{ formation.title }}</h1>
+  </div>
+
+  
+  <div class="formation-body">
+
+    
+    <div class="image-container">
+      <img
+        [src]="formation.image"
+        alt="{{ formation.title }}"
+      />
+    </div>
+
+  
+    <div class="formation-details">
+      <p>
+        <strong>Description :</strong>
+        {{ formation.description }}
+      </p>
+
+      <p><strong>Durée :</strong> {{ formation.duration }} h</p>
+      <p><strong>Niveau :</strong> {{ formation.level }}</p>
+      <p>
+        <strong>Date :</strong>
+        {{ session.datedebut }} ---> {{ session.dateFin }}
+      </p>
+    </div>
+
+   
+    <div class="form-card">
+      <h2>Inscription à la formation</h2>
+
+      <div class="field">
+        <label>Nom</label>
+        <input type="text" [(ngModel)]="nom" />
+      </div>
+
+      <div class="field">
+        <label>Prénom</label>
+        <input type="text" [(ngModel)]="prenom" />
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="email" />
+      </div>
+
+      <div class="field">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="tel" />
+      </div>
+
+      <button (click)="inscrire()">Confirmer l’inscription</button>
+    </div>
+
+    <a [routerLink]="['/detail-formations', formation.id]" class="back-link">Retour</a>
+  </div>
+</div>

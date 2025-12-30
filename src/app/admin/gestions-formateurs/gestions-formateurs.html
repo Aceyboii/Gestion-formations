@@ -1,0 +1,135 @@
+<div class="admin-formateurs-container">
+
+  <h1>Gestion des Formateurs</h1>
+
+  <a routerLink="/admin" class="back-link">Retour vers accueil</a>
+
+
+  <div class="form-card" *ngIf="editingFormateurId === null">
+    <h2>Ajouter un formateur</h2>
+
+    <label>Nom</label>
+    <input type="text" [(ngModel)]="nom">
+
+    <label>Prénom</label>
+    <input type="text" [(ngModel)]="prenom">
+
+    <label>Email</label>
+    <input type="email" [(ngModel)]="email">
+
+    <label>Téléphone</label>
+    <input type="text" [(ngModel)]="tel">
+
+    <label>CIN</label>
+    <input type="text" [(ngModel)]="cin">
+
+    <label>Photo (URL)</label>
+    <input type="text" [(ngModel)]="photo">
+
+    <label>CV (URL PDF)</label>
+    <input type="text" [(ngModel)]="cv">
+
+    <label>Spécialités (séparées par ,)</label>
+    <input type="text" [(ngModel)]="specialite">
+
+    <button class="btn-add" (click)="ajouterFormateur()">
+      Ajouter
+    </button>
+  </div>
+ 
+  <div class="form-card" *ngIf="editingFormateurId !== null">
+    <h2>Modifier un formateur</h2>
+
+    <label>Nom</label>
+    <input type="text" [(ngModel)]="editNom">
+
+    <label>Prénom</label>
+    <input type="text" [(ngModel)]="editPrenom">
+
+    <label>Email</label>
+    <input type="email" [(ngModel)]="editEmail">
+
+    <label>Téléphone</label>
+    <input type="text" [(ngModel)]="editTel">
+
+    <label>CIN</label>
+    <input type="text" [(ngModel)]="editCin">
+
+    <label>Photo (URL)</label>
+    <input type="text" [(ngModel)]="editPhoto">
+
+    <label>CV (URL PDF)</label>
+    <input type="text" [(ngModel)]="editCv">
+
+    <label>Spécialités (séparées par ,)</label>
+    <input type="text" [(ngModel)]="editSpecialite">
+
+    <button
+      class="btn-edit"
+      (click)="saveEditFormateur(editingFormateurId!)"
+    >
+      Mettre à jour
+    </button>
+    &nbsp;
+    <button
+      class="btn-cancel"
+      (click)="cancelEditFormateur()"
+    >
+      Annuler
+    </button>
+  </div>
+  <div class="formations-list">
+
+    <div class="formation-card" *ngFor="let f of formateurs">
+
+      <div class="formation-header">
+        <h3>{{ f.nom }} {{ f.prenom }}</h3>
+      </div>
+
+      <div class="formation-body">
+
+        <img
+          *ngIf="f.photo"
+          [src]="f.photo"
+          alt="photo formateur"
+          class="formation-img"
+        >
+
+        <p><strong>CIN :</strong> {{ f.cin }}</p>
+        <p><strong>Email :</strong> {{ f.email }}</p>
+        <p><strong>Téléphone :</strong> {{ f.tel }}</p>
+
+        <p>
+          <strong>Spécialités :</strong>
+          <span *ngFor="let s of f.specialite; let last = last">
+            {{ s }}<span *ngIf="!last">, </span>
+          </span>
+        </p>
+
+        <p>
+          <strong>CV :</strong>
+          <a [href]="f.cv" target="_blank">Voir le CV</a>
+        </p>
+      </div>
+
+      <div class="formation-actions">
+        <button
+          class="btn-edit"
+          (click)="startEditFormateur(f)"
+        >
+          Modifier
+        </button>
+
+        <button
+          class="btn-delete"
+          (click)="supprimerFormateur(f.id)"
+        >
+          Supprimer
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
